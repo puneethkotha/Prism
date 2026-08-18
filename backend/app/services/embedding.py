@@ -26,10 +26,21 @@ class EmbeddingService:
         )
         return vectors.tolist()
 
-    def text_for_embedding(self, title: str, tags: dict) -> str:
-        """Build the text string we embed: title + key fields from extracted tags."""
-        features = " ".join(tags.get("key_features", []))
-        return f"{title} {tags.get('category', '')} {tags.get('subcategory', '')} {features} {tags.get('use_case', '')}"
+    def text_for_embedding(self, title: str, raw_text: str) -> str:
+        """Build the text we embed: the real product text (title + description +
+        features + categories), not the synthesized tag string.
+
+        Phase-0 fix: the original pipeline embedded the tagger's output
+        (title + category + subcategory + key_features + use_case), which
+        capped retrieval quality at whatever the rule tagger captured. We now
+        embed the product's own text so semantic search runs over the source,
+        not over a lossy summary of it.
+        """
+        raw = (raw_text or "").strip()
+        title = (title or "").strip()
+        if raw.lower().startswith(title.lower()):
+            return raw[:2000]
+        return f"{title}. {raw}".strip()[:2000]
 
 
 embedding_service = EmbeddingService()

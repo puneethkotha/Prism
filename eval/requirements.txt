@@ -1,0 +1,6 @@
+# IR harness dependencies (in addition to the backend's, which provide
+# sentence-transformers / torch / psycopg2 / numpy).
+numpy==1.26.4
+pyarrow>=15
+pytrec_eval-terrier>=0.5.7
+sentence-transformers==3.3.1

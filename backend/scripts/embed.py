@@ -1,8 +1,11 @@
 """
-Generate sentence embeddings for all tagged products and store them in pgvector.
+Generate sentence embeddings for all products and store them in pgvector.
 
 Uses all-MiniLM-L6-v2 (384-dim) from sentence-transformers.
 Processes in batches of 512 to maximize GPU/CPU throughput.
+
+Phase-0 fix: we embed the real product text (title + raw_text), not the
+synthesized tag string. See app/services/embedding.text_for_embedding.
 
 Usage:
     python scripts/embed.py [--batch-size N]
@@ -23,13 +26,17 @@ from tqdm import tqdm
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from app.config import settings
 
+
+def text_for_embedding(title: str, raw_text: str) -> str:
+    raw = (raw_text or "").strip()
+    title = (title or "").strip()
+    if raw.lower().startswith(title.lower()):
+        return raw[:2000]
+    return f"{title}. {raw}".strip()[:2000]
+
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger(__name__)
-
-
-def text_for_embedding(title: str, tags: dict) -> str:
-    features = " ".join(tags.get("key_features", []))
-    return f"{title} {tags.get('category', '')} {tags.get('subcategory', '')} {features} {tags.get('use_case', '')}"
 
 
 def main():
@@ -41,7 +48,7 @@ def main():
     cur = conn.cursor()
 
     cur.execute("""
-        SELECT pt.id, p.title, pt.tags
+        SELECT pt.id, p.title, p.raw_text
         FROM product_tags pt
         JOIN products p ON p.id = pt.product_id
         WHERE pt.embedding IS NULL

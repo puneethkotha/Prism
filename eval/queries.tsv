@@ -1,0 +1,61 @@
+qid	query	class
+q01	wireless bluetooth headphones noise cancelling	standard
+q02	gaming laptop high performance rtx graphics	standard
+q03	smart home security camera wifi night vision	standard
+q04	portable battery charger fast charging usb-c	standard
+q05	mechanical keyboard rgb backlit	standard
+q06	4k monitor ultrawide curved display	standard
+q07	fitness tracker heart rate gps	standard
+q08	usb-c hub multiport adapter	standard
+q09	camera drone stabilization 4k	standard
+q10	smart speaker voice assistant alexa	standard
+q11	true wireless earbuds	standard
+q12	motorized standing desk height adjustable	standard
+q13	1080p streaming webcam	standard
+q14	portable external ssd fast transfer	standard
+q15	high dpi gaming mouse	standard
+q16	vr headset virtual reality	standard
+q17	smart thermostat energy saving	standard
+q18	robot vacuum with mapping	standard
+q19	programmable coffee maker	standard
+q20	hepa air purifier	standard
+q21	graphics card for 1440p gaming	multi-attr
+q22	ddr5 memory kit for gaming pc	multi-attr
+q23	liquid cpu cooler aio	multi-attr
+q24	nvme m.2 ssd 2tb	multi-attr
+q25	network attached storage nas for home media	multi-attr
+q26	mesh wifi router system whole home coverage	multi-attr
+q27	surge protector power strip with usb ports	multi-attr
+q28	dual monitor arm ergonomic desk mount	multi-attr
+q29	condenser microphone for podcast recording	multi-attr
+q30	studio headphones for mixing	multi-attr
+q31	over-ear headphones with long battery life for travel	multi-attr
+q32	waterproof bluetooth speaker for outdoor use	multi-attr
+q33	compact wireless keyboard for office productivity	multi-attr
+q34	usb microphone with cardioid pickup for streaming	multi-attr
+q35	action camera waterproof for cycling	multi-attr
+q36	noise cancelling earbuds under 100 dollars	price
+q37	budget mechanical keyboard cheap	price
+q38	affordable 4k monitor for office	price
+q39	inexpensive webcam for video calls	price
+q40	premium flagship wireless headphones high end	price
+q41	headphones without noise cancelling wired	negation
+q42	keyboard not mechanical quiet membrane	negation
+q43	non-gaming monitor for photo editing color accurate	negation
+q44	wireless mouse not bluetooth usb dongle	negation
+q45	speaker not smart no microphone privacy	negation
+q46	apple accessories	ambiguous
+q47	fast charger	ambiguous
+q48	cable	ambiguous
+q49	adapter for laptop	ambiguous
+q50	rgb lighting	ambiguous
+q51	quiet cooling fan for pc case	hard
+q52	ergonomic vertical mouse for wrist pain	hard
+q53	kvm switch for two computers	hard
+q54	hdmi 2.1 cable for 120hz gaming	hard
+q55	thunderbolt dock for macbook	hard
+q56	e-reader with warm backlight waterproof	hard
+q57	dash cam with parking mode	hard
+q58	smart plug with energy monitoring	hard
+q59	capture card for console gameplay	hard
+q60	portable projector for backyard movie nights	hard
