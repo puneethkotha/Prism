@@ -1,0 +1,9 @@
+{
+  "sample_size": 52,
+  "pool_size": 2100,
+  "fraction": 0.0248,
+  "exact_agreement": 0.5,
+  "within_1_agreement": 0.923,
+  "quadratic_weighted_kappa": 0.736,
+  "binary_relevance_kappa": 0.577
+}
