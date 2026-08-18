@@ -1,0 +1,9 @@
+# Cloudflare Pages headers. Cross-origin isolation lets the WASM fallback use
+# SharedArrayBuffer (multithreaded onnxruntime). `credentialless` keeps the
+# Hugging Face CDN model download working without requiring CORP on their side.
+# WebGPU does not need these; GitHub Pages (which cannot set headers) therefore
+# remains a valid $0 fallback for GPU-capable devices.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: credentialless
+  Cross-Origin-Resource-Policy: cross-origin
