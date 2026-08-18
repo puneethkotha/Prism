@@ -1,0 +1,70 @@
+{
+  "corpus_docs": 12000,
+  "n_queries_total": 60,
+  "n_queries_evaluated": 56,
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "ladder": {
+    "dense_only": {
+      "ndcg@10": 0.5307,
+      "mrr@10": 0.6396,
+      "recall@10": 0.3804,
+      "recall@50": 0.773,
+      "ndcg@10_ci95": [
+        0.4676,
+        0.5897
+      ]
+    },
+    "hybrid_rrf": {
+      "ndcg@10": 0.594,
+      "mrr@10": 0.6647,
+      "recall@10": 0.419,
+      "recall@50": 0.9617,
+      "ndcg@10_ci95": [
+        0.5304,
+        0.6571
+      ]
+    },
+    "rerank": {
+      "ndcg@10": 0.5802,
+      "mrr@10": 0.665,
+      "recall@10": 0.459,
+      "recall@50": 0.9617,
+      "ndcg@10_ci95": [
+        0.5215,
+        0.6363
+      ]
+    }
+  },
+  "significance_ndcg@10": {
+    "hybrid_vs_dense_p": 0.0067,
+    "rerank_vs_hybrid_p": 0.5322,
+    "rerank_vs_dense_p": 0.1009
+  },
+  "stage_latency_ms": {
+    "dense": {
+      "p50": 0.47,
+      "p95": 2.11,
+      "mean": 0.77
+    },
+    "bm25": {
+      "p50": 6.69,
+      "p95": 17.02,
+      "mean": 26.2
+    },
+    "rrf": {
+      "p50": 0.06,
+      "p95": 0.21,
+      "mean": 0.12
+    },
+    "rerank": {
+      "p50": 327.62,
+      "p95": 455.07,
+      "mean": 356.59
+    }
+  },
+  "pytrec_eval_crosscheck_max_abs_diff": {
+    "max_abs_ndcg_diff": 3.3306690738754696e-16,
+    "max_abs_recall10_diff": 0.0,
+    "max_abs_recall50_diff": 0.0
+  }
+}

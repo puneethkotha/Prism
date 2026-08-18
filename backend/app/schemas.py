@@ -31,12 +31,19 @@ class SearchResult(BaseModel):
     tags: ExtractedTags
     similarity_score: float
     rank: int
+    # Per-leg diagnostics (populated for hybrid / rerank stages)
+    dense_rank: int | None = None
+    lexical_rank: int | None = None
+    rrf_score: float | None = None
+    ce_score: float | None = None
 
 
 class SearchResponse(BaseModel):
     query: str
+    stage: str
     results: list[SearchResult]
     latency_ms: float
+    stage_latency_ms: dict[str, float] = {}
     total_results: int
 
 
@@ -54,17 +61,14 @@ class ProductResponse(BaseModel):
 
 
 class EvaluationMetrics(BaseModel):
-    precision: float
-    recall: float
-    f1: float
-    avg_latency_ms: float
-    p50_latency_ms: float
-    p95_latency_ms: float
-    p99_latency_ms: float
+    """Retrieval-quality report. The circular tag precision/recall headline was
+    removed in Phase 0; quality is now the per-stage IR ladder produced by the
+    eval/ harness (nDCG@10 / MRR@10 / Recall) plus measured search latency."""
     total_products: int
     tagged_products: int
-    tagging_reduction_pct: float
-    sample_size: int
+    ir_ladder: dict[str, Any] | None = None
+    n_queries_evaluated: int | None = None
+    note: str
 
 
 class HealthResponse(BaseModel):
