@@ -23,6 +23,12 @@ env/
 backend/data/
 data/
 
+# Eval harness cache — regenerable from the DB via corpus.py / pool.py
+eval/cache/emb.npy
+eval/cache/qemb.npy
+eval/cache/docs.json
+eval/cache/qids.json
+
 # Node
 frontend/node_modules/
 frontend/dist/

@@ -16,7 +16,7 @@ jobs:
 
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: pgvector/pgvector:pg17
         env:
           POSTGRES_USER: prism
           POSTGRES_PASSWORD: prism
@@ -32,7 +32,6 @@ jobs:
     env:
       DATABASE_URL: postgresql+asyncpg://prism:prism@localhost:5432/prism
       DATABASE_URL_SYNC: postgresql+psycopg2://prism:prism@localhost:5432/prism
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
     steps:
       - name: Checkout
@@ -49,16 +48,10 @@ jobs:
         working-directory: backend
         run: pip install -r requirements.txt
 
-      - name: Load test dataset (1000 rows for CI speed)
+      # No dataset download in CI: the test fixture (tests/conftest.py) seeds a
+      # small synthetic corpus (products + rule tags + MiniLM embeddings + FTS
+      # index) if the database is empty, so the suite runs self-contained. The
+      # MiniLM encoder and the ms-marco-MiniLM reranker stream from the HF CDN.
+      - name: Run tests
         working-directory: backend
-        run: python scripts/load_dataset.py
-        env:
-          TARGET_COUNT: "1000"
-
-      - name: Run API and schema tests
-        working-directory: backend
-        run: pytest tests/test_api.py tests/test_schema.py -v --tb=short
-
-      - name: Run latency tests
-        working-directory: backend
-        run: pytest tests/test_latency.py -v --tb=short
+        run: pytest tests/ -v --tb=short

@@ -1,7 +1,6 @@
 import json
-import os
 from pathlib import Path
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_db
@@ -9,39 +8,35 @@ from app.schemas import EvaluationMetrics, HealthResponse
 
 router = APIRouter(tags=["metrics"])
 
-METRICS_FILE = Path(__file__).parent.parent.parent / "data" / "evaluation_metrics.json"
+# The IR ladder is produced by the repo-root eval/ harness.
+SUMMARY_FILE = Path(__file__).parent.parent.parent.parent / "eval" / "results" / "summary.json"
 
 
 @router.get("/metrics", response_model=EvaluationMetrics)
 async def get_metrics(db: AsyncSession = Depends(get_db)):
-    if not METRICS_FILE.exists():
-        raise HTTPException(status_code=503, detail="Evaluation metrics not yet computed. Run scripts/evaluate.py first.")
+    total = (await db.execute(text("SELECT COUNT(*) FROM products"))).scalar_one()
+    tagged = (await db.execute(
+        text("SELECT COUNT(*) FROM product_tags WHERE embedding IS NOT NULL")
+    )).scalar_one()
 
-    with open(METRICS_FILE) as f:
-        data = json.load(f)
-
-    counts = await db.execute(
-        text("SELECT COUNT(*) FROM products")
-    )
-    total = counts.scalar_one()
-
-    tagged = await db.execute(
-        text("SELECT COUNT(DISTINCT product_id) FROM product_tags")
-    )
-    tagged_count = tagged.scalar_one()
+    ladder = None
+    n_eval = None
+    if SUMMARY_FILE.exists():
+        summary = json.loads(SUMMARY_FILE.read_text())
+        ladder = summary.get("ladder")
+        n_eval = summary.get("n_queries_evaluated")
 
     return EvaluationMetrics(
-        precision=data["precision"],
-        recall=data["recall"],
-        f1=data["f1"],
-        avg_latency_ms=data["avg_latency_ms"],
-        p50_latency_ms=data["p50_latency_ms"],
-        p95_latency_ms=data["p95_latency_ms"],
-        p99_latency_ms=data["p99_latency_ms"],
         total_products=total,
-        tagged_products=tagged_count,
-        tagging_reduction_pct=data["tagging_reduction_pct"],
-        sample_size=data["sample_size"],
+        tagged_products=tagged,
+        ir_ladder=ladder,
+        n_queries_evaluated=n_eval,
+        note=(
+            "Retrieval quality is the per-stage IR ladder from eval/ (nDCG@10 / "
+            "MRR@10 / Recall over a pooled, graded, spot-checked qrels set). Run "
+            "eval/run_all.py to (re)generate. Tag precision/recall is no longer a "
+            "quality headline (it was circular); tags are a preprocessing detail."
+        ),
     )
 
 

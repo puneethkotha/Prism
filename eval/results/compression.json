@@ -1,0 +1,79 @@
+{
+  "corpus_docs": 12000,
+  "dim": 384,
+  "n_queries": 56,
+  "curve": [
+    {
+      "config": "float32",
+      "bytes_per_vector": 1536,
+      "total_index_bytes": 18432000,
+      "total_index_mb": 18.432,
+      "compression_x": 1.0,
+      "recall@10": 0.3804,
+      "recall@50": 0.773,
+      "ndcg@10": 0.5307,
+      "ndcg@10_retention_vs_float32": 1.0,
+      "recall@10_retention_vs_float32": 1.0
+    },
+    {
+      "config": "float16",
+      "bytes_per_vector": 768,
+      "total_index_bytes": 9216000,
+      "total_index_mb": 9.216,
+      "compression_x": 2.0,
+      "recall@10": 0.3804,
+      "recall@50": 0.773,
+      "ndcg@10": 0.5307,
+      "ndcg@10_retention_vs_float32": 1.0,
+      "recall@10_retention_vs_float32": 1.0
+    },
+    {
+      "config": "int8",
+      "bytes_per_vector": 384,
+      "total_index_bytes": 4608000,
+      "total_index_mb": 4.608,
+      "compression_x": 4.0,
+      "recall@10": 0.3953,
+      "recall@50": 0.7681,
+      "ndcg@10": 0.531,
+      "ndcg@10_retention_vs_float32": 1.0007,
+      "recall@10_retention_vs_float32": 1.039
+    },
+    {
+      "config": "binary",
+      "bytes_per_vector": 48,
+      "total_index_bytes": 576000,
+      "total_index_mb": 0.576,
+      "compression_x": 32.0,
+      "recall@10": 0.2995,
+      "recall@50": 0.691,
+      "ndcg@10": 0.4419,
+      "ndcg@10_retention_vs_float32": 0.8327,
+      "recall@10_retention_vs_float32": 0.7872
+    },
+    {
+      "config": "binary+rescore",
+      "bytes_per_vector": 48,
+      "total_index_bytes": 576000,
+      "total_index_mb": 0.576,
+      "compression_x": 32.0,
+      "recall@10": 0.3332,
+      "recall@50": 0.7094,
+      "ndcg@10": 0.4985,
+      "ndcg@10_retention_vs_float32": 0.9394,
+      "recall@10_retention_vs_float32": 0.8757
+    },
+    {
+      "config": "binary+rerank",
+      "bytes_per_vector": 48,
+      "total_index_bytes": 576000,
+      "total_index_mb": 0.576,
+      "compression_x": 32.0,
+      "recall@10": 0.3989,
+      "recall@50": 0.6834,
+      "ndcg@10": 0.5461,
+      "ndcg@10_retention_vs_float32": 1.029,
+      "recall@10_retention_vs_float32": 1.0485
+    }
+  ]
+}
